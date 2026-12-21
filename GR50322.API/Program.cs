@@ -3,11 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// 1. Добавляем CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -31,7 +30,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// 2. Включаем CORS (обязательно ДО UseAuthorization и MapControllers)
 app.UseCors("AllowAll");
 
 app.UseStaticFiles();
