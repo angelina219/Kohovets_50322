@@ -1,0 +1,32 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?
+        .ToString()?
+        .ToLower()
+        ?? String.Empty;
+
+    var area = ViewContext.RouteData.Values["area"]?
+        .ToString()?
+        .ToLower()
+        ?? String.Empty;
+}
+
+<a class="navbar-brand" href="/">Kohovets_GR50322</a>
+<div class="navbar-nav">
+
+    <!-- Лаб.2 Использование Tag-helpers для формирования адресов ссылок -->
+    <a class="nav-item nav-link @(controller == "home" ? "active" : "")"
+       asp-controller="home" asp-action="index">Лб 1</a>
+
+    <!--Ссылка на каталог (маршрут задан атрибутом [Route("Catalog")] в ProductController) -->
+    <a class="nav-item nav-link @(controller == "product" ? "active" : "")" href="/Catalog">Каталог</a>
+
+    <!-- Проверка политики admin для скрытия ссылки от обычных пользователей -->
+    @if ((await AuthorizationService.AuthorizeAsync(User, "admin")).Succeeded)
+    {
+        <a class="nav-item nav-link @(area == "admin" ? "active" : "")"
+           asp-area="admin" asp-page="/index">Администрирование</a>
+    }
+</div>

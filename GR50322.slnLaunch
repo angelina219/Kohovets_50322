@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "8 лаба",
+    "Projects": [
+      {
+        "Path": "GR50322.API\\GR50322.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "GR50322.UI\\GR50322.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "9 лаба",
+    "Projects": [
+      {
+        "Path": "GR50322.API\\GR50322.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "GR50322.Blazor\\GR50322.Blazor.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "GR50322.UI\\GR50322.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
